@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Gym Management</title>
+</head>
+<body>
+
+<h1>Gym Membership Management</h1>
+
+<a href="{% url 'person_create' %}">Add New Person</a>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Age</th>
+        <th>City</th>
+        <th>Membership</th>
+        <th>Actions</th>
+    </tr>
+
+    {% for person in persons %}
+    <tr>
+        <td>{{ person.name }}</td>
+        <td>{{ person.age }}</td>
+        <td>{{ person.city }}</td>
+        <td>{{ person.membership }}</td>
+
+        <td>
+            <a href="{% url 'person_update' person.id %}">Edit</a>
+
+            <a href="{% url 'person_delete' person.id %}">Delete</a>
+        </td>
+    </tr>
+    {% empty %}
+    <tr>
+        <td colspan="5">No members available</td>
+    </tr>
+    {% endfor %}
+</table>
+
+</body>
+</html>
