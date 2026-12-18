@@ -1,0 +1,29 @@
+<h1>Cafe Menu</h1>
+
+<a href="/">Dashboard</a>
+<a href="/menu/add/">Add Menu Item</a>
+
+<table border="1" cellpadding="10">
+    <tr>
+        <th>Name</th>
+        <th>Category</th>
+        <th>Price</th>
+        <th>Available</th>
+        <th>Action</th>
+    </tr>
+
+    {% for item in items %}
+    <tr>
+        <td>{{ item.name }}</td>
+        <td>{{ item.category }}</td>
+        <td>₹{{ item.price }}</td>
+        <td>{{ item.available }}</td>
+        <td>
+            <form method="POST" action="/menu/delete/{{ item.id }}/">
+                {% csrf_token %}
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    {% endfor %}
+</table>
